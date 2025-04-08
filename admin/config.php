@@ -1,14 +1,11 @@
 <?php
-// Credenciais do administrador (altere estas senhas!)
 define('ADMIN_USERNAME', 'admin');
-define('ADMIN_PASSWORD', 'REMOVIDO'); // senha: REMOVIDA
+define('ADMIN_PASSWORD', 'REMOVIDO');
 
-// Configurações de upload
 define('UPLOAD_DIR', '../uploads/');
-define('MAX_FILE_SIZE', 5 * 1024 * 1024); // 5MB
+define('MAX_FILE_SIZE', 5 * 1024 * 1024);
 define('ALLOWED_EXTENSIONS', ['jpg', 'jpeg', 'png', 'gif']);
 
-// Função para verificar se o usuário está logado
 function checkAuth() {
     if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true) {
         header('Location: index.php');
@@ -16,7 +13,6 @@ function checkAuth() {
     }
 }
 
-// Função para processar upload de imagens
 function handleImageUpload($file) {
     if ($file['error'] !== UPLOAD_ERR_OK) {
         return ['success' => false, 'message' => 'Erro no upload do arquivo'];
@@ -39,4 +35,4 @@ function handleImageUpload($file) {
     }
 
     return ['success' => true, 'filename' => $filename];
-} 
+}
