@@ -1,8 +1,10 @@
 const CACHE_NAME = 'advogados-mendes-v1';
 const urlsToCache = [
     '/',
-    '/css/style.css',
+    '/css/main.css',
     '/js/main.js',
+    '/img/logo.png',
+    '/img/lawyer.jpg',
     '/img/hero-bg.jpg',
     '/img/about-img.jpg',
     '/img/team-1.jpg',
