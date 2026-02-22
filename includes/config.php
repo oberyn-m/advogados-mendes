@@ -19,7 +19,9 @@ $dotenv->load();
 
 // Configurações de administrador
 define('ADMIN_USERNAME', 'admin');
-define('ADMIN_PASSWORD', 'REMOVIDO'); // senha: REMOVIDA
+// IMPORTANTE: Gere um novo hash bcrypt SEGURO para a senha em produção!
+// Use o arquivo admin/setup-password.php ou admin/update-password.php para gerar o hash
+define('ADMIN_PASSWORD', 'REMOVIDO');
 
 // Configurações de upload
 define('UPLOAD_DIR', __DIR__ . '/../uploads/');
