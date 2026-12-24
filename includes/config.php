@@ -18,10 +18,10 @@ $dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/..');
 $dotenv->load();
 
 // Configurações de administrador
-define('ADMIN_USERNAME', 'admin');
-// IMPORTANTE: Gere um novo hash bcrypt SEGURO para a senha em produção!
-// Use o arquivo admin/setup-password.php ou admin/update-password.php para gerar o hash
-define('ADMIN_PASSWORD', 'REMOVIDO');
+// O hash da senha fica só no .env (gere com: php scripts/gerar-senha-admin.php).
+// Sem ADMIN_PASSWORD_HASH, o login do painel fica desativado.
+define('ADMIN_USERNAME', $_ENV['ADMIN_USERNAME'] ?? 'admin');
+define('ADMIN_PASSWORD_HASH', $_ENV['ADMIN_PASSWORD_HASH'] ?? '');
 
 // Configurações de upload
 define('UPLOAD_DIR', __DIR__ . '/../uploads/');

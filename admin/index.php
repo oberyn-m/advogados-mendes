@@ -6,7 +6,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = $_POST['username'] ?? '';
     $password = $_POST['password'] ?? '';
     
-    if ($username === ADMIN_USERNAME && password_verify($password, ADMIN_PASSWORD)) {
+    if ($username === ADMIN_USERNAME && ADMIN_PASSWORD_HASH !== '' && password_verify($password, ADMIN_PASSWORD_HASH)) {
         $_SESSION['admin_logged_in'] = true;
         require_once 'dashboard.php';
         $deletedCount = cleanUnusedImages();

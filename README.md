@@ -75,10 +75,13 @@ advogados-mendes/
 3. Configure as variáveis de ambiente no arquivo `.env`:
    ```env
    SMTP_HOST=seu_smtp
-   SMTP_USER=seu_email
-   SMTP_PASS=sua_senha
+   SMTP_USERNAME=seu_email
+   SMTP_PASSWORD="sua_senha"
    SMTP_PORT=porta_smtp
+   ADMIN_USERNAME=admin
+   ADMIN_PASSWORD_HASH=''
    ```
+   Para a senha do painel (`/admin`), rode `php scripts/gerar-senha-admin.php` e copie a linha gerada para o `.env`. Sem ela, o login fica desativado.
 4. Ajuste as configurações no arquivo `config.php`
 
 ## 📱 Responsividade
